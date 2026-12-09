@@ -1,0 +1,22 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type CheapestVariantAnbtyq = {
+  /** Numeric fare */
+  value: number;
+  /** Currency symbol (`£`, `€`, `₹`) */
+  currency: string;
+  /** Fare text as shown */
+  raw: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const cheapestVariantAnbtyqSchema: Schema<CheapestVariantAnbtyq> = s.object<CheapestVariantAnbtyq>(
+  {
+    value: s.float64(),
+    currency: s.string(),
+    raw: s.string(),
+  },
+  { additionalProperties: s.json() },
+);
